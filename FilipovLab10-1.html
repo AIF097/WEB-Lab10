@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="Description" content="Лабораторна робота №10. Адаптивна розмітка веб-сторінки за технологією Float.">
+    <meta name="Keywords" content="HTML, CSS, float, adaptive, responsive, @media, wrapper">
+    <title>Лабораторна робота №10 — Адаптивна розмітка (Float)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-family: Arial, sans-serif;
+      }
+
+      .wrapper {
+        width: 100%;
+        height: 100vh;
+        min-height: 100vh;
+        padding: 3px;
+        background-color: #FFFFFF;
+        overflow: hidden;
+      }
+
+      /* Службові float-контейнери без власних полів */
+      .top-area,
+      .col-main,
+      .mid-wrap,
+      .mid-left {
+        float: left;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      /* Базове оформлення всіх інформаційних блоків */
+      .box {
+        float: left;
+        margin: 3px;
+        border: 1px solid #E5E7EB;
+        color: #FFFFFF;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 10px;
+        overflow: hidden;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Кольори блоків відповідно до зразка */
+      .b-header  { background-color: #5B9BD5; }
+      .b-sidebar { background-color: #6E7D82; }
+      .b-cyan    { background-color: #5BD1D1; }
+      .b-coral   { background-color: #E16B6B; }
+      .b-green   { background-color: #31A475; }
+      .b-yellow  { background-color: #FFC000; color: #1E293B; text-shadow: none; }
+      .b-footer  { background-color: #C55A11; }
+
+      .badge {
+        display: inline-block;
+        background: rgba(0, 0, 0, 0.18);
+        padding: 2px 7px;
+        border-radius: 3px;
+        font-size: 12px;
+      }
+
+      .b-yellow .badge {
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      /* 1. Екран < 500px (мобільний портретний режим — 1 колонка) */
+      .top-area { width: 100%; height: 86%; }
+      .col-main { width: 100%; height: 82%; }
+      .mid-wrap { width: 100%; height: 80%; }
+      .mid-left { width: 100%; height: 74%; }
+
+      .b-header  { width: calc(100% - 6px); height: calc(20% - 6px); }
+      .b-cyan    { width: calc(100% - 6px); height: calc(32% - 6px); }
+      .b-coral   { width: calc(100% - 6px); height: calc(32% - 6px); }
+      .b-green   { width: calc(100% - 6px); height: calc(36% - 6px); }
+      .b-yellow  { width: calc(100% - 6px); height: calc(26% - 6px); }
+      .b-sidebar { width: calc(100% - 6px); height: calc(18% - 6px); }
+      .b-footer  { width: calc(100% - 6px); height: calc(14% - 6px); }
+
+      /* 2. Екран >= 500px (двоколонкова сітка середньої частини) */
+      @media (min-width: 500px) {
+        .top-area { width: 100%; height: 84%; }
+        .col-main { width: 100%; height: 80%; }
+        .mid-wrap { width: 100%; height: 76%; }
+        .mid-left { width: 100%; height: 64%; }
+
+        .b-header  { width: calc(100% - 6px); height: calc(24% - 6px); }
+        .b-cyan    { width: calc(50% - 6px);  height: calc(46% - 6px); }
+        .b-coral   { width: calc(50% - 6px);  height: calc(46% - 6px); }
+        .b-green   { width: calc(100% - 6px); height: calc(54% - 6px); }
+        .b-yellow  { width: calc(100% - 6px); height: calc(36% - 6px); }
+        .b-sidebar { width: calc(100% - 6px); height: calc(20% - 6px); }
+        .b-footer  { width: calc(100% - 6px); height: calc(16% - 6px); }
+      }
+
+      /* 3. Екран >= 750px (планшетний макет: жовтий блок стає праворуч від середньої групи) */
+      @media (min-width: 750px) {
+        .top-area { width: 100%; height: 83%; }
+        .col-main { width: 100%; height: 80%; }
+        .mid-wrap { width: 100%; height: 72%; }
+        .mid-left { width: 60%;  height: 100%; }
+
+        .b-header  { width: calc(100% - 6px); height: calc(28% - 6px); }
+        .b-cyan    { width: calc(50% - 6px);  height: calc(45% - 6px); }
+        .b-coral   { width: calc(50% - 6px);  height: calc(45% - 6px); }
+        .b-green   { width: calc(100% - 6px); height: calc(55% - 6px); }
+        .b-yellow  { width: calc(40% - 6px);  height: calc(100% - 6px); }
+        .b-sidebar { width: calc(100% - 6px); height: calc(20% - 6px); }
+        .b-footer  { width: calc(100% - 6px); height: calc(17% - 6px); }
+      }
+
+      /* 4. Екран >= 950px (ноутбук: з'являється права бічна колонка sidebar 25%) */
+      @media (min-width: 950px) {
+        .top-area { width: 100%; height: 80%; }
+        .col-main { width: 75%;  height: 100%; }
+        .mid-wrap { width: 100%; height: 64%; }
+        .mid-left { width: 58%;  height: 100%; }
+
+        .b-header  { width: calc(100% - 6px); height: calc(36% - 6px); }
+        .b-cyan    { width: calc(50% - 6px);  height: calc(45% - 6px); }
+        .b-coral   { width: calc(50% - 6px);  height: calc(45% - 6px); }
+        .b-green   { width: calc(100% - 6px); height: calc(55% - 6px); }
+        .b-yellow  { width: calc(42% - 6px);  height: calc(100% - 6px); }
+        .b-sidebar { width: calc(25% - 6px);  height: calc(100% - 6px); }
+        .b-footer  { width: calc(100% - 6px); height: calc(20% - 6px); }
+      }
+
+      /* 5. Екран >= 1200px (широкий десктоп — точні пропорції 80% / 20% зі зразка) */
+      @media (min-width: 1200px) {
+        .top-area { width: 100%; height: 80%; }
+        .col-main { width: 80%;  height: 100%; }
+        .mid-wrap { width: 100%; height: 62%; }
+        .mid-left { width: 60%;  height: 100%; }
+
+        .b-header  { width: calc(100% - 6px); height: calc(38% - 6px); }
+        .b-cyan    { width: calc(50% - 6px);  height: calc(45% - 6px); }
+        .b-coral   { width: calc(50% - 6px);  height: calc(45% - 6px); }
+        .b-green   { width: calc(100% - 6px); height: calc(55% - 6px); }
+        .b-yellow  { width: calc(40% - 6px);  height: calc(100% - 6px); }
+        .b-sidebar { width: calc(20% - 6px);  height: calc(100% - 6px); }
+        .b-footer  { width: calc(100% - 6px); height: calc(20% - 6px); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="top-area">
+        <div class="col-main">
+          <div class="box b-header"><span class="badge">Float • Блок 1 (#5B9BD5)</span></div>
+          <div class="mid-wrap">
+            <div class="mid-left">
+              <div class="box b-cyan"><span class="badge">Блок 3 (#5BD1D1)</span></div>
+              <div class="box b-coral"><span class="badge">Блок 4 (#E16B6B)</span></div>
+              <div class="box b-green"><span class="badge">Блок 5 (#31A475)</span></div>
+            </div>
+            <div class="box b-yellow"><span class="badge">Блок 6 (#FFC000)</span></div>
+          </div>
+        </div>
+        <div class="box b-sidebar"><span class="badge">Блок 2 (#6E7D82)</span></div>
+      </div>
+      <div class="box b-footer"><span class="badge">Блок 7 (#C55A11) — Філіпов І.М.</span></div>
+    </div>
+  </body>
+</html>

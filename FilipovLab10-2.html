@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="Description" content="Лабораторна робота №10. Адаптивна розмітка веб-сторінки за технологією Flexbox.">
+    <meta name="Keywords" content="HTML, CSS, flexbox, display flex, adaptive, responsive, @media, wrapper">
+    <title>Лабораторна робота №10 — Адаптивна розмітка (Flexbox)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-family: Arial, sans-serif;
+      }
+
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100vh;
+        min-height: 100vh;
+        padding: 3px;
+        background-color: #FFFFFF;
+        overflow: hidden;
+      }
+
+      .top-area,
+      .col-main,
+      .mid-wrap,
+      .mid-left,
+      .mid-top-row {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      /* Базове оформлення блоків */
+      .box {
+        margin: 3px;
+        border: 1px solid #E5E7EB;
+        color: #FFFFFF;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 10px;
+        overflow: hidden;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Кольори блоків відповідно до зразка */
+      .b-header  { background-color: #5B9BD5; }
+      .b-sidebar { background-color: #6E7D82; }
+      .b-cyan    { background-color: #5BD1D1; }
+      .b-coral   { background-color: #E16B6B; }
+      .b-green   { background-color: #31A475; }
+      .b-yellow  { background-color: #FFC000; color: #1E293B; text-shadow: none; }
+      .b-footer  { background-color: #C55A11; }
+
+      .badge {
+        display: inline-block;
+        background: rgba(0, 0, 0, 0.18);
+        padding: 2px 7px;
+        border-radius: 3px;
+        font-size: 12px;
+      }
+
+      .b-yellow .badge {
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      /* 1. Екран < 500px (1 вертикальна колонка) */
+      .top-area    { flex: 86; flex-direction: column; }
+      .col-main    { flex: 82; flex-direction: column; }
+      .b-header    { flex: 20; }
+      .mid-wrap    { flex: 80; flex-direction: column; }
+      .mid-left    { flex: 74; flex-direction: column; }
+      .mid-top-row { flex: 64; flex-direction: column; }
+      .b-cyan      { flex: 1; }
+      .b-coral     { flex: 1; }
+      .b-green     { flex: 36; }
+      .b-yellow    { flex: 26; }
+      .b-sidebar   { flex: 18; }
+      .b-footer    { flex: 14; }
+
+      /* 2. Екран >= 500px (бірюзовий та кораловий блоки стають поруч) */
+      @media (min-width: 500px) {
+        .top-area    { flex: 84; flex-direction: column; }
+        .col-main    { flex: 80; flex-direction: column; }
+        .b-header    { flex: 24; }
+        .mid-wrap    { flex: 76; flex-direction: column; }
+        .mid-left    { flex: 64; flex-direction: column; }
+        .mid-top-row { flex: 46; flex-direction: row; }
+        .b-cyan      { flex: 1; }
+        .b-coral     { flex: 1; }
+        .b-green     { flex: 54; }
+        .b-yellow    { flex: 36; }
+        .b-sidebar   { flex: 20; }
+        .b-footer    { flex: 16; }
+      }
+
+      /* 3. Екран >= 750px (жовтий блок розташовується праворуч від середньої групи) */
+      @media (min-width: 750px) {
+        .top-area    { flex: 83; flex-direction: column; }
+        .col-main    { flex: 80; flex-direction: column; }
+        .b-header    { flex: 28; }
+        .mid-wrap    { flex: 72; flex-direction: row; }
+        .mid-left    { flex: 60; flex-direction: column; }
+        .mid-top-row { flex: 45; flex-direction: row; }
+        .b-cyan      { flex: 1; }
+        .b-coral     { flex: 1; }
+        .b-green     { flex: 55; }
+        .b-yellow    { flex: 40; }
+        .b-sidebar   { flex: 20; }
+        .b-footer    { flex: 17; }
+      }
+
+      /* 4. Екран >= 950px (з'являється права бічна колонка sidebar 25%) */
+      @media (min-width: 950px) {
+        .top-area    { flex: 80; flex-direction: row; }
+        .col-main    { flex: 75; flex-direction: column; }
+        .b-header    { flex: 36; }
+        .mid-wrap    { flex: 64; flex-direction: row; }
+        .mid-left    { flex: 58; flex-direction: column; }
+        .mid-top-row { flex: 45; flex-direction: row; }
+        .b-cyan      { flex: 1; }
+        .b-coral     { flex: 1; }
+        .b-green     { flex: 55; }
+        .b-yellow    { flex: 42; }
+        .b-sidebar   { flex: 25; }
+        .b-footer    { flex: 20; }
+      }
+
+      /* 5. Екран >= 1200px (точні пропорції 80% / 20% зі зразка) */
+      @media (min-width: 1200px) {
+        .top-area    { flex: 80; flex-direction: row; }
+        .col-main    { flex: 80; flex-direction: column; }
+        .b-header    { flex: 38; }
+        .mid-wrap    { flex: 62; flex-direction: row; }
+        .mid-left    { flex: 60; flex-direction: column; }
+        .mid-top-row { flex: 45; flex-direction: row; }
+        .b-cyan      { flex: 1; }
+        .b-coral     { flex: 1; }
+        .b-green     { flex: 55; }
+        .b-yellow    { flex: 40; }
+        .b-sidebar   { flex: 20; }
+        .b-footer    { flex: 20; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="top-area">
+        <div class="col-main">
+          <div class="box b-header"><span class="badge">Flexbox • Блок 1 (#5B9BD5)</span></div>
+          <div class="mid-wrap">
+            <div class="mid-left">
+              <div class="mid-top-row">
+                <div class="box b-cyan"><span class="badge">Блок 3 (#5BD1D1)</span></div>
+                <div class="box b-coral"><span class="badge">Блок 4 (#E16B6B)</span></div>
+              </div>
+              <div class="box b-green"><span class="badge">Блок 5 (#31A475)</span></div>
+            </div>
+            <div class="box b-yellow"><span class="badge">Блок 6 (#FFC000)</span></div>
+          </div>
+        </div>
+        <div class="box b-sidebar"><span class="badge">Блок 2 (#6E7D82)</span></div>
+      </div>
+      <div class="box b-footer"><span class="badge">Блок 7 (#C55A11) — Філіпов І.М.</span></div>
+    </div>
+  </body>
+</html>
